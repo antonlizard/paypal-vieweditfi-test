@@ -5,6 +5,10 @@
   "compatibility_date": "2026-10-26",
   "workers_dev": true,
   "keep_vars": true,
+  "vars": {
+    "PAYPAL_CURRENCY": "EUR",
+    "PAYPAL_AMOUNT": "200.00"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

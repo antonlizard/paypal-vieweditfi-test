@@ -13,8 +13,8 @@ export function config(env) {
   if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET) {
     throw new AppError(503, "PAYPAL_NOT_CONFIGURED", "Set PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET on the Worker.");
   }
-  const currency = env.PAYPAL_CURRENCY || "USD";
-  const amount = env.PAYPAL_AMOUNT || "10.00";
+  const currency = env.PAYPAL_CURRENCY || "EUR";
+  const amount = env.PAYPAL_AMOUNT || "200.00";
   if (!/^[A-Z]{3}$/.test(currency) || !/^\d{1,5}\.\d{2}$/.test(amount) || Number(amount) <= 0) {
     throw new AppError(503, "INVALID_AMOUNT", "Configure a positive PAYPAL_AMOUNT with two decimal places and a three-letter PAYPAL_CURRENCY.");
   }

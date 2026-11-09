@@ -2,7 +2,7 @@
 
 Two simple checkout pages on one Cloudflare Worker, using **PayPal JS SDK v5** in the browser and **Orders v2 REST API** on the server. This implementation follows the uploaded **View and Edit Saved Payment Method** integration guide; the component's SDK name is `paypal.SavedPaymentMethods()`.
 
-This is a **sandbox-only integration test**. It defaults to a $10.00 USD purchase. No Lightsail server is needed.
+This is a **sandbox-only integration test**. Both pages use a €200.00 EUR purchase. No Lightsail server is needed.
 
 ## The two pages
 
@@ -90,10 +90,10 @@ In the Cloudflare dashboard:
    | `BASIC_AUTH_USERNAME` | Text or Secret | Your chosen test-site login name, for example `editfi` |
    | `BASIC_AUTH_PASSWORD` | Secret | A long random test-site password |
    | `PAYPAL_ENV` | Text | Optional: `sandbox` (the only supported environment) |
-   | `PAYPAL_CURRENCY` | Text | Optional: for example `EUR`; defaults to `USD` if unset |
-   | `PAYPAL_AMOUNT` | Text | Optional: for example `10.00`; defaults to `10.00` if unset |
+   | `PAYPAL_CURRENCY` | Text | Set to `EUR` by the deployment configuration; also defaults to `EUR` if unset |
+   | `PAYPAL_AMOUNT` | Text | Set to `200.00` by the deployment configuration; also defaults to `200.00` if unset |
 
-   Runtime variables are managed in the Cloudflare dashboard. `wrangler.jsonc` deliberately leaves `vars` undeclared and uses `keep_vars: true` so Git deployments preserve those dashboard values, including your chosen currency and amount. Cloudflare may show a configuration-sync notice after dashboard edits; that notice is informational for this setup. The application supplies sandbox / USD / 10.00 fallbacks if the optional values are unset and rejects live configuration.
+   `wrangler.jsonc` sets the shared checkout currency to `EUR` and amount to `200.00` for both pages. These two non-secret values are applied on each Git deployment; update the configuration to change them persistently. Other runtime values, including the REST app credentials and site login, remain managed in the Cloudflare dashboard and are preserved using `keep_vars: true`. The application supplies sandbox / EUR / 200.00 fallbacks if the optional values are unset and rejects live configuration.
 
 7. Visit your returned `https://…workers.dev/new-customer` URL and enter the HTTP Basic credentials when prompted.
 8. Push future changes to `main`; Cloudflare's Git integration builds and deploys them automatically.
