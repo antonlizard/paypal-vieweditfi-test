@@ -8,17 +8,38 @@
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
 </head>
-<body data-flow="new">
+<body data-flow="new" class="holiday-checkout">
+  <div class="holiday-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="shell">
     <header class="topbar"><a class="brand" href="/new-customer"><span class="brand-mark">E</span><span>EditFI <span class="muted">test lab</span></span></a><span class="badge"><span class="dot"></span>PayPal sandbox</span></header>
     <nav class="flow-nav" aria-label="Checkout flows"><a href="/new-customer" aria-current="page"><span class="step">1</span> New customer</a><a href="/returning-customer"><span class="step">2</span> Returning customer</a></nav>
     <main>
-      <div class="page-heading"><p class="eyebrow">PURCHASE &amp; SAVE</p><h1>A first checkout.<br>Your choice to save.</h1><p>Choose a payment method for your sandbox purchase. PayPal and card payments can be saved for next time.</p></div>
+      <div class="page-heading">
+        <div class="holiday-art" aria-hidden="true">
+          <span class="holiday-star">✦</span>
+          <span class="tree-tier tree-top"></span>
+          <span class="tree-tier tree-middle"></span>
+          <span class="tree-tier tree-bottom"></span>
+          <span class="tree-trunk"></span>
+          <span class="tree-bauble bauble-one"></span>
+          <span class="tree-bauble bauble-two"></span>
+          <span class="tree-bauble bauble-three"></span>
+          <span class="tree-bauble bauble-four"></span>
+          <span class="holiday-gift gift-red"></span>
+          <span class="holiday-gift gift-gold"></span>
+          <span class="holiday-snow snow-one">✧</span>
+          <span class="holiday-snow snow-two">✧</span>
+        </div>
+        <p class="holiday-greeting"><span aria-hidden="true">✦</span> Season’s greetings</p>
+        <p class="eyebrow">PURCHASE &amp; SAVE</p>
+        <h1>A first checkout.<br>Your choice to save.</h1>
+        <p>Choose a payment method for your sandbox purchase. PayPal and card payments can be saved for next time.</p>
+      </div>
       <div class="grid">
         <section class="card checkout" aria-labelledby="checkout-title">
           <div class="section-label"><span>FLOW 01</span><span>NEW CUSTOMER</span></div>
           <h2 id="checkout-title">Test purchase</h2>
-          <div class="product"><span class="product-icon" aria-hidden="true">↗</span><div><strong>EditFI test item</strong><p>One sandbox purchase</p></div><strong class="amount" data-amount>—</strong></div>
+          <div class="product"><span class="product-icon" aria-hidden="true">🎁</span><div><strong>EditFI test item</strong><p>One sandbox purchase</p></div><strong class="amount" data-amount>—</strong></div>
           <div class="total"><span>Total</span><strong data-amount>—</strong></div>
           <fieldset id="payment-methods" class="payment-methods" aria-describedby="payment-method-hint">
             <legend>Payment method</legend>
